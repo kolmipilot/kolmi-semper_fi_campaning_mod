@@ -69,6 +69,8 @@ params["_box"];
 
             [["", "BLACK IN", 1]] remoteExec ["cutText", _caller];
             private _safePos = _tpPos findEmptyPosition [1, 5, "B_Soldier_F"];
+            // No empty position found (e.g. inside of a building)
+            if (_safePos isEqualTo []) then {_safePos = _tpPos};
 
             _caller setPosATL _safePos;
             _caller setDir _tpDir;

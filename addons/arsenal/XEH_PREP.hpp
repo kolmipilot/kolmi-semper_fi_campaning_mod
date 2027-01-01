@@ -1,3 +1,4 @@
+PREP(getRole);
 PREP(ArsenalAddModule);
 PREP(ArsenalLoaderModule);
 PREP(safeReinforcment);

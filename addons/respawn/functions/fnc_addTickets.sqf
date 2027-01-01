@@ -1,7 +1,8 @@
 #include "..\script_component.hpp"
 /*
  * Author: kolmipilot
- * Changes players respawn tickets on server. Can be used to add or remove tickets from players.
+ * Changes players respawn tickets. Can be used to add or remove tickets from players.
+ * Must run on server. Dead player gets respawn time recalculated.
  *
  * Arguments:
  * player - string
@@ -10,23 +11,36 @@
  * Return Value:
  * Nothing
  *
- * [player, tickets] call kolmiSFCM_respawn_fnc_addTickets;
+ * ["nick", 2] remoteExecCall ["kolmiSFCM_respawn_fnc_addTickets", 2];
  * Public: Yes/No ?
  */
 
 
 params ["_player", "_tickets"];
 
-    private _targetNick = _player;
-    private _players = allPlayers;
-    private _index = _players findIf {(name _x) == _targetNick};
-    private _unit = _players param [_index, objNull];
+if (!isServer) exitWith {};
 
+private _index = allPlayers findIf {(name _x) == _player};
+if (_index == -1) exitWith {
+    diag_log format ["[RESPAWN] (Server) WARNING: addTickets - player %1 not found", _player];
+};
+private _unit = allPlayers select _index;
 
-    private _uid = getPlayerUID _unit;
-    private _playerVariable = format ["dAn_Respawn_%1", _uid];
-    _playerData = missionNamespace getVariable _playerVariable;
+private _uid = getPlayerUID _unit;
+private _playerVariable = format ["dAn_Respawn_%1", _uid];
+private _playerData = missionNamespace getVariable _playerVariable;
+if (isNil "_playerData") then {
+    _playerData = [_unit] call FUNC(registerPlayer);
+};
 
-    private _respawnTickets = (_playerData select 1) + _tickets;
-    _playerData set [1, _respawnTickets];
-    private _msg = format ["[RESPAWN] (Client) INFO: UID: %1, %2 tickets set to %3", _uid, (name _unit), _respawnTickets];
+private _respawnTickets = ((_playerData select 1) + _tickets) max 0;
+_playerData set [1, _respawnTickets];
+// Client keeps its own copy of the data, it has to be broadcasted
+missionNamespace setVariable [_playerVariable, _playerData, true];
+
+// Player already waiting for respawn - recalculate his wave
+if (!alive _unit) then {
+    [_unit, _respawnTickets] remoteExecCall [QFUNC(setWaveRespawnTime), _unit];
+};
+
+diag_log format ["[RESPAWN] (Server) INFO: UID: %1, %2 tickets set to %3", _uid, name _unit, _respawnTickets];
