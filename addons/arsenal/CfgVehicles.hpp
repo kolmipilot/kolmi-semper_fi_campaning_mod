@@ -35,9 +35,9 @@ class Logic;
 
             class LocationArea_F {
                 description[] = {
-					"Sync with units that loadout will be added to arsenal",
-					"Can be synced with many units, it is recommended to sync with only uniqe units"
-				};
+                    "Sync with units that loadout will be added to arsenal",
+                    "Can be synced with many units, it is recommended to sync with only uniqe units"
+                };
                 position = 0;
                 optional = 0;
                 duplicate = 1;
@@ -61,8 +61,8 @@ class Logic;
 
             class LocationArea_F {
                 description[] = {
-					"Sync with objects (e.g. a flag) that will get the Teleport to commander action"
-				};
+                    "Sync with objects (e.g. a flag) that will get the Teleport to commander action"
+                };
                 position = 0;
                 optional = 0;
                 duplicate = 1;
@@ -86,8 +86,8 @@ class Logic;
 
             class LocationArea_F {
                 description[] = {
-					"Sync with objects that acts as arsenal"
-				};
+                    "Sync with objects that acts as arsenal"
+                };
                 position = 0;
                 optional = 0;
                 duplicate = 1;
@@ -111,8 +111,8 @@ class Logic;
 
             class LocationArea_F {
                 description[] = {
-					"Sync with vehicles that will get the loadout added to them"
-				};
+                    "Sync with vehicles that will get the loadout added to them"
+                };
                 position = 0;
                 optional = 0;
                 duplicate = 1;

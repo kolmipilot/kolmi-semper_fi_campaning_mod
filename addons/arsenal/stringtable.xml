@@ -1,46 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="kolmiSFCM">
     <Package name="arsenal">
-        <Key ID="str_kolmiSFCM_arsenal_ArsenalAddModule_Displayname">
+        <Key ID="str_kolmisfcm_arsenal_ArsenalAddModule_Displayname">
             <English>Arsenal Add Equipment Module</English>
         </Key>
-        <Key ID="str_kolmiSFCM_arsenal_ArsenalAddModule_description">
+        <Key ID="str_kolmisfcm_arsenal_ArsenalAddModule_description">
             <English>Adds equipment to the arsenal</English>
         </Key>
-        <Key ID="str_kolmiSFCM_arsenal_ArsenalLoaderModule_Displayname">
+        <Key ID="str_kolmisfcm_arsenal_ArsenalLoaderModule_Displayname">
             <English>Arsenal Loader Module</English>
         </Key>
-        <Key ID="str_kolmiSFCM_arsenal_ArsenalLoaderModule_description">
+        <Key ID="str_kolmisfcm_arsenal_ArsenalLoaderModule_description">
             <English>Loads equipment from the arsenal</English>
         </Key>
-        <Key ID="str_kolmiSFCM_arsenal_TeleportModule_Displayname">
+        <Key ID="str_kolmisfcm_arsenal_TeleportModule_Displayname">
             <English>Teleport to Commander Module</English>
         </Key>
-        <Key ID="str_kolmiSFCM_arsenal_TeleportModule_description">
+        <Key ID="str_kolmisfcm_arsenal_TeleportModule_description">
             <English>Adds a Teleport to commander action to synced objects</English>
         </Key>
-        <Key ID="str_kolmiSFCM_arsenal_VehicleLoadoutModule_Displayname">
+        <Key ID="str_kolmisfcm_arsenal_VehicleLoadoutModule_Displayname">
             <English>Vehicle Loadout Module</English>
         </Key>
-        <Key ID="str_kolmiSFCM_arsenal_VehicleLoadoutModule_description">
+        <Key ID="str_kolmisfcm_arsenal_VehicleLoadoutModule_description">
             <English>Adds configured vehicle loadouts to every vehicle of synced classes</English>
         </Key>
-        <Key ID="str_kolmiSFCM_arsenal_ScopeSelectorActions">
+        <Key ID="str_kolmisfcm_arsenal_ScopeSelectorActions">
             <English>Scope Selector</English>
         </Key>
-        <Key ID="str_kolmiSFCM_arsenal_ScopeEotech">
+        <Key ID="str_kolmisfcm_arsenal_ScopeEotech">
             <English>Eotech</English>
         </Key>
-        <Key ID="str_kolmiSFCM_arsenal_ScopeEotechMaginifier">
+        <Key ID="str_kolmisfcm_arsenal_ScopeEotechMaginifier">
             <English>Eotech Magnifier</English>
         </Key>
-        <Key ID="str_kolmiSFCM_arsenal_ScopeVcog">
+        <Key ID="str_kolmisfcm_arsenal_ScopeVcog">
             <English>VCOG</English>
         </Key>
-        <Key ID="str_kolmiSFCM_arsenal_ScopeAcog">
+        <Key ID="str_kolmisfcm_arsenal_ScopeAcog">
             <English>ACOG RMR</English>
         </Key>
-        <Key ID="str_kolmiSFCM_arsenal_ScopeLeupoldTS30A2">
+        <Key ID="str_kolmisfcm_arsenal_ScopeLeupoldTS30A2">
             <English>Leupold TS30A2</English>
         </Key>
     </Package>

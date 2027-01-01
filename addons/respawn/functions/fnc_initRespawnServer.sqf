@@ -16,8 +16,8 @@
 
 // init timestamp
 [
-	{time > 0}, 
-	{
+    {time > 0}, 
+    {
         private _startTime = serverTime;
         missionNamespace setVariable ["dAn_Respawn_MissionStartTime", _startTime, true];
         private _msg = format ["[RESPAWN] (Server) INFO: Time delta for respawn: %1", _startTime];
@@ -56,7 +56,7 @@ private _mehIdPlayerConnected = addMissionEventHandler ["PlayerConnected", {
     /* 
      * Handle JIP players - set up their respawn data on server
      */
-	params ["_id", "_uid", "_name", "_jip", "_owner", "_idStr"];
+    params ["_id", "_uid", "_name", "_jip", "_owner", "_idStr"];
     private _eventTime = serverTime - (missionNamespace getVariable ["dAn_Respawn_MissionStartTime", serverTime]);
     
     if(_jip) then {

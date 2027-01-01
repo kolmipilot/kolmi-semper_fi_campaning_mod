@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="kolmiSFCM">
     <Package name="respawn">
-        <Key ID="str_kolmiSFCM_respawn_DisplayName_TicketSystem">
+        <Key ID="str_kolmisfcm_respawn_DisplayName_TicketSystem">
             <English>Wave Respawn Tickets</English>
         </Key>
-        <Key ID="str_kolmiSFCM_respawn_RespawnConfModule_Displayname">
+        <Key ID="str_kolmisfcm_respawn_RespawnConfModule_Displayname">
             <English>Wave Respawn Configuration</English>
         </Key>
-        <Key ID="str_kolmiSFCM_respawn_RespawnConfModule_description">
+        <Key ID="str_kolmisfcm_respawn_RespawnConfModule_description">
             <English>Module that configures the wave respawn system, tickets and times</English>
         </Key>
-        <Key ID="str_kolmiSFCM_respawn_repTickets">
+        <Key ID="str_kolmisfcm_respawn_repTickets">
             <English>Wave Respawn Tickets</English>
         </Key>
-        <Key ID="str_kolmiSFCM_respawn_repTickets_dcs">
+        <Key ID="str_kolmisfcm_respawn_repTickets_dcs">
             <English>Wave Respawn Tickets for one player + 1 start life</English>
         </Key>
-        <Key ID="str_kolmiSFCM_respawn_respTime">
+        <Key ID="str_kolmisfcm_respawn_respTime">
             <English>Wave Respawn Time</English>
         </Key>
-        <Key ID="str_kolmiSFCM_respawn_respTime_dcs">
+        <Key ID="str_kolmisfcm_respawn_respTime_dcs">
             <English>Wave Respawn Time in seconds behind waves</English>
         </Key>
     </Package>
