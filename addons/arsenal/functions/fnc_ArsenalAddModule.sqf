@@ -17,15 +17,14 @@
 params [["_logic", objNull, [objNull]], ["_units", [], [[]]], ["_activated", true, [true]]];
 
 if (!isServer) exitWith {};
+if (!isMultiplayer) exitWith {};
 
 private _roles = missionNamespace getVariable [QGVAR(role), []];
 private _arsenal = missionNamespace getVariable [QGVAR(arsenal), []];
 {
-    if (isNull _x) exitWith {};
+    if (isNull _x) then {continue};
     private _loadout = getUnitLoadout [_x, true];
-    private _role = roleDescription _x;
-    _role = _role splitString "@";
-    _role = _role select 0;
+    private _role = [_x] call FUNC(getRole);
     _arsenal pushBack [_role, _loadout];
     _roles pushBack _role;
 } forEach (_units);
