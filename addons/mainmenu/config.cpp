@@ -23,8 +23,8 @@ class RscActivePictureKeepAspect;
 // Main Menu
 class RscMainMenuSpotlight: RscControlsGroupNoScrollbars
 {
-	show = 0;
-	onLoad = "";
+    show = 0;
+    onLoad = "";
 };
 class RscDisplayMain:RscStandardDisplay {
     enableDisplay = 0;
@@ -94,56 +94,56 @@ class RscDisplayMain:RscStandardDisplay {
             show=0;
         };
         delete Spotlight1;
-		delete Spotlight2;
-		delete Spotlight3;
-		delete BackgroundSpotlightRight;
-		delete BackgroundSpotlightLeft;
-		delete BackgroundSpotlight;
+        delete Spotlight2;
+        delete Spotlight3;
+        delete BackgroundSpotlightRight;
+        delete BackgroundSpotlightLeft;
+        delete BackgroundSpotlight;
     };
 };
 
 
 class CfgWorlds {
     
-	class CAWorld;	// External class reference
-	class Altis : CAWorld {
-		cutscenes[] = {"kolmimainmenu"};
-	};
+    class CAWorld;  // External class reference
+    class Altis : CAWorld {
+        cutscenes[] = {"kolmimainmenu"};
+    };
 
-	class Stratis : CAWorld {
-		cutscenes[] = {"kolmimainmenu"};
-	};
+    class Stratis : CAWorld {
+        cutscenes[] = {"kolmimainmenu"};
+    };
     
-	class Enoch : CAWorld {
-		cutscenes[] = {"kolmimainmenu"};
-	};
+    class Enoch : CAWorld {
+        cutscenes[] = {"kolmimainmenu"};
+    };
 
-	class hellanmaa : CAWorld {
-		cutscenes[] = {"kolmimainmenu"};
-	};
-	
-	class hellanmaaw : CAWorld {
-		cutscenes[] = {"kolmimainmenu"};
-	};
-
-	class VR : CAWorld {
-		cutscenes[] = {"kolmimainmenu"};
-	};
+    class hellanmaa : CAWorld {
+        cutscenes[] = {"kolmimainmenu"};
+    };
     
-	initWorld = "VR";
-	demoWorld = "VR";
+    class hellanmaaw : CAWorld {
+        cutscenes[] = {"kolmimainmenu"};
+    };
+
+    class VR : CAWorld {
+        cutscenes[] = {"kolmimainmenu"};
+    };
+    
+    initWorld = "VR";
+    demoWorld = "VR";
 };
 
 class CfgMissions
 {
-	class Cutscenes
-	{
+    class Cutscenes
+    {
         
-		class kolmimainmenu // Class referenced in 'cutscenes' property in CfgWorlds
-		{
-			directory = "z\kolmiSFCM\addons\mainmenu\kolmimenu.vr"; // Path to scenario with the scene
-		};
-	};
+        class kolmimainmenu // Class referenced in 'cutscenes' property in CfgWorlds
+        {
+            directory = "z\kolmiSFCM\addons\mainmenu\kolmimenu.vr"; // Path to scenario with the scene
+        };
+    };
 };
 
 #include "CfgEventHandlers.hpp"
