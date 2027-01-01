@@ -5,3 +5,5 @@ PREP(initRespawnPlayer);
 PREP(initRespawnServer);
 PREP(respawnConfModule);
 PREP(addTickets);
+PREP(registerPlayer);
+PREP(setWaveRespawnTime);

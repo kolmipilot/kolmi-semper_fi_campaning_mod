@@ -11,7 +11,7 @@ if (hasInterface) then {
     
     // Handle JIP - wait for player object to be ready, then check if JIP
     [{
-        if (!isNull player) then {
+        if (!isNull player && {getPlayerUID player != ""}) then {
             if (didJIP) then {
                 [player] call FUNC(handleOnPlayerConnected);
             };

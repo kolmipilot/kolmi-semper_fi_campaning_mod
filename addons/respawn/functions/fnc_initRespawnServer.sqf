@@ -34,20 +34,8 @@
         {
             private _playerUid = getPlayerUID _x;
             private _playerName = name _x;
-            private _playerLoadout = [_x] call CBA_fnc_getLoadout;
 
-            private _playerVariable = format ["dAn_Respawn_%1", _playerUid];
-
-            private _playerData = [
-                _playerName,        // 0
-                _respawnTickets,    // 1
-                _playerLoadout,     // 2
-                (getPos _x),        // 3
-                (getDir _x),        // 4
-                (alive _x)          // 5
-            ];
-
-            missionNamespace setVariable [_playerVariable, _playerData, true];
+            [_x, _respawnTickets] call FUNC(registerPlayer);
 
             private _msg = format["[RESPAWN] (Server) INFO: UID: %2, %1 added to respawn system", _playerName, _playerUid];
             
@@ -69,7 +57,7 @@ private _mehIdPlayerConnected = addMissionEventHandler ["PlayerConnected", {
      * Handle JIP players - set up their respawn data on server
      */
 	params ["_id", "_uid", "_name", "_jip", "_owner", "_idStr"];
-    private _eventTime = serverTime - (missionNamespace getVariable "dAn_Respawn_MissionStartTime");
+    private _eventTime = serverTime - (missionNamespace getVariable ["dAn_Respawn_MissionStartTime", serverTime]);
     
     if(_jip) then {
         private _msg = format["[RESPAWN] (Server) INFO UID: %1, Player %2 connected (JIP), T+%3", _uid, _name, _eventTime];
@@ -80,7 +68,7 @@ private _mehIdPlayerConnected = addMissionEventHandler ["PlayerConnected", {
 
         // Set up player data for JIP player if not already present
         private _playerVariable = format ["dAn_Respawn_%1", _uid];
-        if (missionNamespace isNil _playerVariable) then {
+        if (isNil {missionNamespace getVariable _playerVariable}) then {
             private _respawnTickets = missionNamespace getVariable [QGVAR(Tickets), 2];
             private _playerData = [
                 _name,              // 0 - player name
