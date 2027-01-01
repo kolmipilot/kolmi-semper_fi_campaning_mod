@@ -26,12 +26,11 @@ _ids = [];
 		_vehicle = vehicle _caller;
 
 		//detach and delete the visual grenade from the drone
-		_visualGren = _vehicle getVariable ["grenadeObj", objNull];
+		_visualGren = (_this select 3) select 1;
 		if(!isNull _visualGren) then {
 			detach _visualGren;
 			deleteVehicle _visualGren;
 		};
-		_vehicle setVariable ["grenadeObj", objNull];
 
 		_droneVelocity = velocity _vehicle;
 		_grenadeType = (_this select 3) select 0;
@@ -51,14 +50,14 @@ _ids = [];
 		//Given how things are setup the id can only be accessed later
 		//_removeId = (_vehicle getVariable ["removeId",99]);
 
-		//Bit of a complex code, we check every grenade type in the saved array and see if matches the one we dropped, then we remove the IDs associated with that grenade
+		//Bit of a complex code, we check every attached grenade in the saved array and see if it is the one we dropped, then we remove the ID associated with that grenade
 		_found = false;
 		_removeId = 99;
 		_index = 0;
 		_idArr = _vehicle getVariable ["_idArr", []];
 		{
 			_IDgrenade = (_x select 1);
-			if(_IDgrenade == _grenadeType and !_found) then {
+			if(_IDgrenade isEqualTo _visualGren and !_found) then {
 				_found = true; //TODO find function
 				_removeId = (_x select 0);
 				_idArr deleteAt _index;
@@ -72,7 +71,7 @@ _ids = [];
 
 		//Re initialize drone
 		[_vehicle] call FUNC(makeGrenadeDrone);
-	}, [_grenade], 10];
+	}, [_grenade, _gren], 10];
 
 	_ids pushBack _n;
 }forEach crew _drone;

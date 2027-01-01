@@ -14,10 +14,10 @@ for "_j" from 1 to _number do {
 	_dropId = _drone addAction ["<t color='#FF0000'>Attach grenade</t>", {
 		params ["_target", "_caller", "_actionId", "_arguments"];
 
-		_owner = owner _caller;
 		_throwables = (currentThrowable _caller);
 		if((count _throwables) == 0) then {
-			["No grenades found"] remoteExec ["hint", _owner];
+			//Show the hint only on the screen of the player triggering this action (object target = routed to its owner)
+			["No grenades found"] remoteExecCall ["hint", _caller];
 		} else {
 			//Pick current gren
 			_selectedGrenade = _throwables select 0;
@@ -28,8 +28,8 @@ for "_j" from 1 to _number do {
 			_selectedGrenade = getText(configFile >> "CfgMagazines" >> _selectedGrenade >> "ammo");
 			_name = getText(configFile >> "CfgMagazines" >> _backupGrenade >> "displayName");
 
-			//Let me know
-			["You attached a: " + _name] remoteExec ["hint", _owner];
+			//Let me know (only the player triggering the action sees this)
+			["You attached a: " + _name] remoteExecCall ["hint", _caller];
 
 			//RGO and RGN grenades have special treatment
 			if((_selectedGrenade == "mini_Grenade") or (_selectedGrenade == "GrenadeHand")) then {
@@ -39,6 +39,7 @@ for "_j" from 1 to _number do {
 			//Manage actions
 			_target removeAction _actionId;
 			_ids = [_target, _selectedGrenade, _name] call FUNC(initDrone);
+			_visualGren = _target getVariable ["grenadeObj", objNull];
 
 
 			//Want your stuff back?
@@ -56,26 +57,26 @@ for "_j" from 1 to _number do {
 
 				//Give player his stuff back
 				_caller addItem _grenadeType;
-				//Let me know
-				_owner = owner _caller;
-				["You detached a: " + _name] remoteExec ["hint", _owner];
+				//Let me know (only the player triggering the action sees this)
+				["You detached a: " + _name] remoteExecCall ["hint", _caller];
 
 				//detach old grenade
-				_oldGren = (attachedObjects _target) select 0;
-				if(!isNil "_oldGren") then {
+				_oldGren = (_this select 3) select 3;
+				if(!isNull _oldGren) then {
 					detach _oldGren;
 					deleteVehicle _oldGren;
 				};
+				_target setVariable ["_idArr", (_target getVariable ["_idArr", []]) select {(_x select 0) != _actionId}];
 
 				//Remove detach action
 				_target removeAction _actionId;
 
 				//Reinitialize drone
 				[_target] call FUNC(makeGrenadeDrone);
-			}, [_backupGrenade, _ids, _name],  9, true, true, "", "!(_this in _target) and (alive _target)", 3];
+			}, [_backupGrenade, _ids, _name, _visualGren],  9, true, true, "", "!(_this in _target) and (alive _target)", 3];
 
 			//Save everything for later
-			_pushArray = [_removeId, _selectedGrenade];
+			_pushArray = [_removeId, _visualGren];
 
 			//Add the ids to the list
 			_idArr = _target getVariable ["_idArr", []];
